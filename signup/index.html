@@ -5,14 +5,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Create your free account · VibeCodingPH Learn</title>
-<meta name="description" content="Create your free account for AI-Skilled VA and Freelancers Training by Kat & Degz. No password. We email you a 6-digit code.">
+<meta name="description" content="Create a free VibeCodingPH Learn account to access lessons from Scale With System.">
 <meta name="referrer" content="no-referrer">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap">
 <link rel="stylesheet" href="/vibecodingph-learn-preview/static/design/tokens.css?v=3">
 <link rel="stylesheet" href="/vibecodingph-learn-preview/static/design/components.css?v=4">
-<link rel="stylesheet" href="/vibecodingph-learn-preview/static/css/auth.css?v=3">
+<link rel="stylesheet" href="/vibecodingph-learn-preview/static/css/auth.css?v=4">
 <script src="/vibecodingph-learn-preview/static/design/components.js?v=1" defer></script>
 </head>
 <body class="auth" data-page="signup">
@@ -44,60 +44,33 @@
     </nav>
 </header>
 
-<p class="notice">Design preview. <a href="https://learn.vibecodingph.com/signup/">Open the live page</a> to submit this form.</p><main id="top">
-<section class="hero" aria-labelledby="hero-title">
-  <div class="wrap">
-    <div class="hero-grid">
-      <div class="hero-copy">
-        <span class="pill"><span class="dot live" aria-hidden="true"></span>Free account · No password needed</span>
-        <p class="kicker">AI-Skilled VA and Freelancers Training</p>
-        <h1 id="hero-title">Owners do not hire promises. <em class="accent">They hire proof.</em></h1>
-        <p class="lede">Learn to work with AI, step by step, in plain English. Kat &amp; Degz show you how to build real proof a client can see.</p>
-        <div class="cta-row">
-          <a class="btn btn-primary btn-lg" href="#signup">Create my free account <svg class="icon" aria-hidden="true"><use href="/vibecodingph-learn-preview/static/design/icons.svg#arrow-right"/></svg></a>
-          <a class="btn btn-secondary btn-lg" href="/vibecodingph-learn-preview/">See the free lessons</a>
-        </div>
-      </div>
-      </div>
-    <dl class="infobar" aria-label="About the free account">
-      <div class="fact"><svg class="icon" aria-hidden="true"><use href="/vibecodingph-learn-preview/static/design/icons.svg#gift"/></svg><div><dt>Cost</dt><dd class="good">Free · 0 pesos to start</dd></div></div>
-      <div class="fact"><svg class="icon" aria-hidden="true"><use href="/vibecodingph-learn-preview/static/design/icons.svg#book"/></svg><div><dt>Lessons</dt><dd>40 free lessons</dd></div></div>
-      <div class="fact"><svg class="icon" aria-hidden="true"><use href="/vibecodingph-learn-preview/static/design/icons.svg#target"/></svg><div><dt>Roadmap</dt><dd>8 steps · 6 learning paths</dd></div></div>
-      <div class="fact"><svg class="icon" aria-hidden="true"><use href="/vibecodingph-learn-preview/static/design/icons.svg#mail"/></svg><div><dt>Log in</dt><dd>A 6-digit code by email</dd></div></div>
-    </dl>
-  </div>
-</section>
-
+<main id="top">
 <section class="auth-section" id="signup" aria-labelledby="form-title">
   <div class="wrap auth-grid">
     <div class="card auth-card">
       <div class="auth-card-head">
-        <ol class="steps" aria-label="Sign-up steps">
-          <li aria-current="step">Your details</li>
-          <li>Email code</li>
-          <li>You are in</li>
-        </ol>
-        <h2 id="form-title">Create your free account</h2>
-        <p>No password needed. We email you a 6-digit code. You type it, and you are in.</p>
+        <h1 id="form-title">Create your free account</h1>
+        <p>Sign up to open the free lessons. We will email you a code to verify your address.</p>
       </div>
+      <p class="notice">This is a design preview. <a href="https://learn.vibecodingph.com/signup/">Open live signup</a> to create an account.</p>
       <form id="authform" class="form" novalidate aria-labelledby="form-title">
         <div class="field">
-          <label for="name">Your full name</label>
+          <label for="name">Full name</label>
           <input class="input" type="text" id="name" name="name" maxlength="80" autocomplete="name" required aria-describedby="name-help name-err">
-          <p class="hint" id="name-help">This shows on your certificates. Letters only.</p>
+          <p class="hint" id="name-help">Use the name you want on your certificates.</p>
           <p class="field-error" id="name-err" aria-live="polite"></p>
         </div>
         <div class="field">
-          <label for="email">Your email</label>
+          <label for="email">Email address</label>
           <input class="input" type="email" id="email" name="email" maxlength="254" autocomplete="email" inputmode="email" spellcheck="false" placeholder="you@gmail.com" required aria-describedby="email-help email-err">
-          <p class="hint" id="email-help">We send your 6-digit code here.</p>
+          <p class="hint" id="email-help">We will send your verification code here.</p>
           <p class="field-error" id="email-err" aria-live="polite"></p>
           <p class="suggest" id="email-suggest" aria-live="polite" hidden></p>
         </div>
         <div class="field">
-          <label for="phone">Your Philippine mobile number <span class="opt">(optional)</span></label>
+          <label for="phone">Philippine mobile number <span class="opt">(optional)</span></label>
           <div class="input-group"><span class="prefix" aria-hidden="true">+63</span><input class="input" type="tel" id="phone" name="phone" maxlength="20" autocomplete="tel-national" inputmode="tel" placeholder="917 123 4567" aria-describedby="phone-help phone-err"></div>
-          <p class="hint" id="phone-help">Only needed for paid programs. You can add it later. We never use it to log in.</p>
+          <p class="hint" id="phone-help">You can add this later if you join a paid program.</p>
           <p class="field-error" id="phone-err" aria-live="polite"></p>
         </div>
         <div class="hp" aria-hidden="true"><label for="hp_x7">Leave this empty</label><input type="text" id="hp_x7" name="hp_x7" tabindex="-1" autocomplete="off"></div>
@@ -108,24 +81,19 @@
         <div id="ts" class="tsbox"></div>
         <p class="field-error" id="turnstile-err" aria-live="polite"></p>
         <p class="form-alert" id="err" role="alert"></p>
-        <button class="btn btn-primary btn-lg btn-block" type="submit" disabled id="send">Email me a code</button>
+        <button class="btn btn-primary btn-lg btn-block" type="submit" id="send" disabled>Send verification code</button>
       </form>
       <p class="auth-switch">Already have an account? <a href="/vibecodingph-learn-preview/login" id="otherlink">Log in</a></p>
     </div>
 
     <aside class="auth-aside" aria-label="What happens next">
       <div class="card">
-        <h3>What happens next</h3>
+        <h2>After you sign up</h2>
         <ol class="next-list">
-          <li><span class="icon-tile" aria-hidden="true"><svg class="icon"><use href="/vibecodingph-learn-preview/static/design/icons.svg#mail"/></svg></span><div><b>Check your email</b><span>Your 6-digit code arrives in about a minute. Look in Spam or Promotions too.</span></div></li>
-          <li><span class="icon-tile" aria-hidden="true"><svg class="icon"><use href="/vibecodingph-learn-preview/static/design/icons.svg#check-circle"/></svg></span><div><b>Type the code</b><span>That is all. No password to remember.</span></div></li>
-          <li><span class="icon-tile" aria-hidden="true"><svg class="icon"><use href="/vibecodingph-learn-preview/static/design/icons.svg#book"/></svg></span><div><b>Start step 1</b><span>Go as slow as you like. Your place is saved in your account.</span></div></li>
+          <li><span class="icon-tile" aria-hidden="true"><svg class="icon"><use href="/vibecodingph-learn-preview/static/design/icons.svg#mail"/></svg></span><div><b>Check your email</b><span>Look for a six-digit code in your inbox. Check Spam if you do not see it.</span></div></li>
+          <li><span class="icon-tile" aria-hidden="true"><svg class="icon"><use href="/vibecodingph-learn-preview/static/design/icons.svg#check-circle"/></svg></span><div><b>Verify your email</b><span>Enter the code on the next screen.</span></div></li>
+          <li><span class="icon-tile" aria-hidden="true"><svg class="icon"><use href="/vibecodingph-learn-preview/static/design/icons.svg#book"/></svg></span><div><b>Open your first lesson</b><span>Work through it at your own pace.</span></div></li>
         </ol>
-      </div>
-      <div class="card">
-        <div class="coach-mini">
-          <div><b>Scale With System</b><span>We teach the way we work. We show our steps.</span></div>
-        </div>
       </div>
       <p class="trust"><svg class="icon" aria-hidden="true"><use href="/vibecodingph-learn-preview/static/design/icons.svg#shield"/></svg><span>Want to know how we use your details? Read the <a href="/vibecodingph-learn-preview/privacy/">privacy notice</a>.</span></p>
     </aside>
