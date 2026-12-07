@@ -364,3 +364,21 @@ details[open]:not(.faq details) > summary::before { transform: rotate(45deg); }
 .learning-visual-lesson .learning-visual-icon { background: var(--surface-mint); }
 .learning-visual-practice .learning-visual-icon { background: var(--surface-warm); }
 .learning-visual-project .learning-visual-icon { background: var(--surface-lilac); }
+
+.resource-dropdown {
+  padding: 0 var(--space-4);
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+}
+.resource-dropdown + .resource-dropdown { margin-top: var(--space-3); }
+.resource-dropdown > summary {
+  min-height: var(--tap);
+  padding-block: var(--space-3);
+  cursor: pointer;
+  font-weight: var(--weight-bold);
+  color: var(--text-strong);
+}
+.resource-dropdown > summary::marker { color: var(--primary-ink); }
+.resource-dropdown[open] > summary { border-bottom: 1px solid var(--border); }
+.resource-dropdown > .wrap { padding-block: var(--space-4); }
