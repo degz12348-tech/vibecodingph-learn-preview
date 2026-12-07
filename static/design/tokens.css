@@ -1,0 +1,147 @@
+/* VibeCodingPH Learn design tokens (v1, 1 Dec 2026).
+   One source of truth for colour, type, spacing, radius, shadow and layering.
+   Read DESIGN.md before changing anything here. Every text colour pair below passes WCAG AA (4.5:1).
+   Sources: SWS = scalewithsystem.com brand, DEGZ = Tagum AI Workshop page, TOPLINE = ToplineHR app shell. */
+:root {
+  color-scheme: light;
+
+  /* ---------- Brand palette (raw; prefer the role tokens further down) ---------- */
+  --sws-green: #1BE392;        /* SWS green. Dark surfaces, dots, highlights only. Never text on white (1.7:1). */
+  --sws-teal: #0A8769;         /* SWS teal. Icons, large text, borders. */
+  --sws-teal-deep: #02735E;    /* SWS deep teal. Hover/pressed. */
+  --sws-pink: #F21D56;         /* SWS hot pink. Dots, borders, small marks. Not for text (4.1:1). */
+  --sws-crimson: #A61C35;      /* SWS crimson. Strong urgency text. */
+  --sws-yellow: #FAF089;       /* SWS yellow. Rare: <mark> highlight only. */
+  --sws-night: #171F26;        /* SWS near-black. Footer and dark bands. */
+  --sws-black: #131418;        /* SWS black. */
+
+  /* Green scale (built around SWS teal) */
+  --green-50: #EEF7F3;
+  --green-100: #E7F6EF;        /* = DEGZ accent-soft */
+  --green-200: #C5EBDA;
+  --green-400: var(--sws-green);
+  --green-500: var(--sws-teal);
+  --green-600: #087D61;        /* Derived: SWS teal nudged darker so white text passes AA (5.1:1). */
+  --green-700: var(--sws-teal-deep);
+  --green-800: #05624D;
+
+  /* Pink scale (built around SWS pink) */
+  --pink-50: #FDE8EE;          /* = DEGZ coral-soft */
+  --pink-500: var(--sws-pink);
+  --pink-600: #C8174A;         /* Derived: white on it 5.7:1; on white 5.7:1. */
+  --pink-700: var(--sws-crimson);
+
+  /* Neutrals (DEGZ navy/slate family) */
+  --navy-900: #0F1B2D;         /* headings, strong text */
+  --slate-700: #3D4A5C;        /* body text */
+  --slate-600: #5E6A7D;        /* muted text (DEGZ #6B7789 darkened to pass AA on tinted grounds) */
+  --slate-500: #7D8A9C;        /* placeholders, disabled text */
+  --slate-400: #8593A6;        /* form control borders (3.1:1 non-text contrast) */
+  --slate-300: #CFD7E2;        /* strong border (DEGZ line-2) */
+  --slate-200: #E2E7EE;        /* hairline border (DEGZ line) */
+  --slate-100: #F3F6F9;        /* band background (DEGZ band) */
+  --slate-50: #F8FAFC;
+  --white: #FFFFFF;
+
+  /* ---------- Role tokens (use these in components and pages) ---------- */
+  --bg: var(--white);
+  --bg-app: #F4FAF8;           /* TOPLINE light tinted page ground, in SWS green */
+  --bg-band: #f5f8f5;
+  --bg-dark: var(--sws-night);
+  --surface: var(--white);
+  --surface-warm: #fff5e8;
+  --surface-lilac: #f1eefb;
+  --surface-mint: #eaf6ef;
+  --surface-sunk: #f7faf8;
+
+  --text-strong: var(--navy-900);
+  --text: var(--slate-700);
+  --text-muted: var(--slate-600);
+  --text-faint: var(--slate-500);
+  --text-on-primary: var(--white);
+  --text-on-dark: #E4EAF1;
+  --text-on-dark-muted: #A9B4C2;
+
+  --primary: var(--green-600);
+  --primary-hover: var(--green-700);
+  --primary-press: var(--green-800);
+  --primary-soft: var(--green-100);
+  --primary-ink: var(--green-700);      /* green text on white or soft green */
+  --primary-bright: var(--sws-green);   /* only on dark grounds */
+
+  --accent: var(--pink-600);            /* urgency, "new", seat counts. Use sparingly. */
+  --accent-dot: var(--pink-500);
+  --accent-soft: var(--pink-50);
+  --accent-strong: var(--pink-700);
+
+  --border: var(--slate-200);
+  --border-strong: var(--slate-300);
+  --border-control: var(--slate-400);
+
+  --focus: var(--green-600);
+  --focus-ring: 0 0 0 3px var(--white), 0 0 0 6px var(--green-600);
+
+  /* Status */
+  --success: var(--green-700);   --success-soft: var(--green-100);
+  --warning: #7A5400;            --warning-soft: #FEF6D8;   --warning-line: #E9C46A;
+  --danger: #B42318;             --danger-soft: #FEECEB;    --danger-line: #F2A7A0;
+  --info: #1D4ED8;               --info-soft: #EAF1FE;      --info-line: #A9C1F5;
+
+  /* ---------- Type ---------- */
+  --font-display: "DM Sans", "Segoe UI", system-ui, sans-serif;   /* DEGZ headings */
+  --font-body: var(--font-display);                    /* DEGZ body */
+  --font-accent: var(--font-display);                                /* DEGZ italic accent words */
+  --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+
+  --text-xs: .75rem;     /* 12px labels, table captions */
+  --text-sm: .875rem;    /* 14px helper text */
+  --text-md: 1rem;       /* 16px UI text */
+  --text-base: 1.0625rem;/* 17px reading text (DEGZ) */
+  --text-lg: 1.2rem;     /* h3 */
+  --text-xl: 1.5rem;     /* h2 inside cards */
+  --text-2xl: clamp(1.75rem, 3.6vw, 2.6rem);   /* section h2 */
+  --text-3xl: clamp(2.25rem, 5.6vw, 4.1rem);   /* hero h1 */
+
+  --weight-regular: 400; --weight-medium: 500; --weight-semibold: 600; --weight-bold: 700; --weight-heavy: 800;
+  --leading-tight: 1.14; --leading-snug: 1.3; --leading-body: 1.65;
+  --tracking-tight: -.015em; --tracking-caps: .1em;
+
+  /* ---------- Spacing (4px grid) ---------- */
+  --space-1: 4px;  --space-2: 8px;  --space-3: 12px; --space-4: 16px; --space-5: 20px;
+  --space-6: 24px; --space-8: 32px; --space-10: 40px; --space-12: 48px; --space-16: 64px; --space-20: 80px;
+  --gutter: 16px;              /* phone side padding */
+  --container: 1160px;         /* DEGZ max width */
+  --container-narrow: 720px;   /* forms, reading column */
+  --topbar-h: 64px;
+  --sidebar-w: 288px;
+  --tap: 44px;                 /* minimum touch target */
+
+  /* ---------- Radius ---------- */
+  --radius-sm: 6px;
+  --radius-md: 10px;           /* buttons, inputs (DEGZ + TOPLINE) */
+  --radius-lg: 14px;           /* cards (DEGZ) */
+  --radius-xl: 20px;           /* photo cards (DEGZ) */
+  --radius-pill: 999px;
+
+  /* ---------- Shadows (navy-tinted, DEGZ) ---------- */
+  --shadow-xs: 0 1px 2px rgba(15, 27, 45, .05);
+  --shadow-sm: 0 1px 2px rgba(15, 27, 45, .04), 0 8px 24px -12px rgba(15, 27, 45, .12);
+  --shadow-md: 0 2px 4px rgba(15, 27, 45, .05), 0 16px 36px -16px rgba(15, 27, 45, .22);
+  --shadow-lg: 0 30px 60px -30px rgba(15, 27, 45, .45);
+  --shadow-primary: 0 6px 18px -8px rgba(8, 125, 97, .7);
+
+  /* ---------- Motion ---------- */
+  --ease: cubic-bezier(.2, .7, .2, 1);
+  --dur-fast: .15s; --dur: .25s;
+
+  /* ---------- Layers (z-index) ----------
+     Watermark + anti-copy layers in /css/protect.css sit at 2147483000+ and must stay on top. */
+  --z-base: 1;
+  --z-sticky: 20;              /* lesson sidebar, table headers */
+  --z-topbar: 40;
+  --z-dropdown: 50;
+  --z-backdrop: 60;
+  --z-drawer: 70;
+  --z-modal: 80;
+  --z-toast: 90;
+}

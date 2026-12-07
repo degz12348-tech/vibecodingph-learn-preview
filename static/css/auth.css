@@ -1,0 +1,99 @@
+/* Sign-up, log-in, code and undo-email pages (WP-auth), v3 (1 Dec 2026).
+   Load after /static/design/tokens.css and /static/design/components.css. Never with /static/site.css.
+   Layout copies the Degz workshop page: pill, headline with accent words, coach photo, info bar, then the form card. */
+
+body.auth { background: var(--bg-app); }
+.noscript { background: var(--warning-soft); color: var(--warning); border-bottom: 1px solid var(--warning-line); padding: var(--space-3) var(--gutter); text-align: center; font-weight: var(--weight-semibold); }
+
+/* ---- hero (sign-up) ---- */
+.auth .hero { background: linear-gradient(180deg, var(--slate-50) 0%, var(--bg) 100%); }
+.auth .hero-copy h1 { font-size: clamp(2.2rem, 5.4vw, 3.6rem); }
+.auth .photo-card { max-width: 520px; justify-self: center; width: 100%; }
+.auth .photo-card figcaption b { color: var(--text-strong); }
+.auth .infobar { margin-top: var(--space-2); }
+
+/* ---- form section ---- */
+.auth-section { background: var(--bg-band); border-bottom: 1px solid var(--border); padding-block: clamp(var(--space-10), 6vw, 72px); }
+.auth-grid { display: grid; gap: var(--space-6); align-items: start; }
+@media (min-width: 900px) { .auth-grid { grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: var(--space-8); } }
+.auth-card { width: 100%; max-width: 600px; justify-self: center; box-shadow: var(--shadow-md); border-radius: var(--radius-xl); padding: clamp(var(--space-5), 4vw, var(--space-10)); }
+@media (min-width: 900px) { .auth-card { justify-self: stretch; } }
+.auth-card-head { display: grid; gap: var(--space-3); margin-bottom: var(--space-6); }
+.auth-card-head h1, .auth-card-head h2 { margin: 0; font-size: clamp(1.6rem, 3.4vw, 2.1rem); }
+.auth-card-head p { margin: 0; color: var(--text); }
+.auth-card .steps { margin-bottom: var(--space-1); }
+.auth-card .form { gap: var(--space-5); }
+.auth-card .btn-block { margin-top: var(--space-1); }
+.auth-switch { margin: var(--space-6) 0 0; padding-top: var(--space-5); border-top: 1px solid var(--border); text-align: center; color: var(--text-muted); }
+.auth-switch a { display: inline-flex; align-items: center; min-height: var(--tap); font-weight: var(--weight-semibold); }
+
+/* Plain error line for the whole form (filled by auth.js, empty = hidden) */
+.form-alert { margin: 0; padding: 12px var(--space-4); border-radius: var(--radius-md); border: 1px solid var(--danger-line); border-left-width: 4px; border-left-color: var(--danger); background: var(--danger-soft); color: var(--danger); font-weight: var(--weight-semibold); font-size: .97rem; }
+.form-alert:empty { display: none; }
+
+/* "Did you mean …?" */
+.suggest { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--space-1); padding: var(--space-2) var(--space-3); background: var(--info-soft); border: 1px solid var(--info-line); border-radius: var(--radius-md); color: var(--text-strong); font-size: var(--text-sm); font-weight: var(--weight-semibold); }
+.suggest button { font: inherit; font-weight: var(--weight-bold); background: none; border: 0; padding: 0 var(--space-1); color: var(--primary-ink); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; min-height: var(--tap); }
+.suggest button:hover { color: var(--primary-press); }
+
+/* Turnstile box: empty until the check needs the person */
+.tsbox:empty { display: none; }
+.tsbox { min-height: 0; }
+
+.check { font-size: var(--text-md); }
+.check a { font-weight: var(--weight-semibold); }
+
+/* ---- side card: what happens next ---- */
+.auth-aside { display: grid; gap: var(--space-4); }
+.next-list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-4); }
+.next-list li { display: flex; gap: var(--space-3); align-items: flex-start; }
+.next-list div > b { display: block; font-family: var(--font-display); }
+.next-list div > span { display: block; font-size: .97rem; color: var(--text); }
+.trust { display: flex; gap: var(--space-3); align-items: flex-start; font-size: var(--text-sm); color: var(--text-muted); margin: 0; }
+.trust .icon { color: var(--primary-ink); margin-top: 2px; }
+.coach-mini { display: flex; gap: var(--space-3); align-items: center; }
+.coach-mini img { width: 56px; height: 56px; border-radius: 50%; object-fit: cover; object-position: center 30%; background: var(--sws-night); flex: none; }
+.coach-mini b { display: block; font-family: var(--font-display); }
+.coach-mini span { font-size: var(--text-sm); color: var(--text-muted); }
+
+/* ---- split layout (log-in and code pages) ---- */
+.auth-split { display: grid; gap: var(--space-8); align-items: center; padding-block: clamp(var(--space-8), 6vw, 80px); }
+@media (min-width: 900px) { .auth-split { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(var(--space-8), 5vw, var(--space-16)); } }
+.auth-split .hero-copy h1 { font-size: clamp(2rem, 4.6vw, 3.2rem); }
+@media (max-width: 899px) { .auth-split .auth-intro-extra { display: none; } }
+
+/* ---- code page ---- */
+.code-field { justify-items: start; }
+.code-field .input-code { width: 100%; }
+.sentline { font-size: var(--text-lg); color: var(--text-strong); }
+.resend { margin-top: var(--space-5); padding: var(--space-4); border-radius: var(--radius-md); background: var(--surface-sunk); border: 1px solid var(--border); display: grid; gap: var(--space-3); }
+.resend p { margin: 0; font-size: .97rem; }
+.resend #secs { font-variant-numeric: tabular-nums; font-weight: var(--weight-bold); color: var(--text-strong); }
+#resendbox { display: grid; gap: var(--space-3); justify-items: start; }
+#resendbox[hidden] { display: none; }
+.done-panel { display: grid; gap: var(--space-3); justify-items: center; text-align: center; padding: var(--space-6) 0; }
+.done-panel .icon-tile { width: 64px; height: 64px; border-radius: 50%; }
+.done-panel .icon-tile .icon { width: 32px; height: 32px; }
+.done-panel h2 { margin: 0; }
+.done-panel p { margin: 0; }
+
+/* ---- simple message page (undo email) ---- */
+.auth-simple { display: flex; justify-content: center; padding: clamp(var(--space-10), 8vw, 96px) var(--gutter); }
+.auth-simple .auth-card { max-width: 560px; }
+.auth-simple form { margin-top: var(--space-5); }
+
+/* ---- footer ---- */
+.auth .footer { padding-block: var(--space-10) var(--space-6); }
+.auth .footer-base { margin-top: var(--space-6); }
+.auth .footer-row { display: flex; flex-wrap: wrap; gap: var(--space-4) var(--space-8); align-items: center; justify-content: space-between; }
+.auth .footer-row ul { display: flex; flex-wrap: wrap; gap: 0 var(--space-5); }
+
+@media (max-width: 420px) { .input-code { letter-spacing: .25em; } }
+
+/* Narrow phones: keep the 3 steps on one line by showing only the current step's words (still read aloud). */
+@media (max-width: 480px) {
+  .auth-card .steps { flex-wrap: nowrap; }
+  .auth-card .steps li:not([aria-current]) { font-size: 0; gap: 0; }
+  .auth-card .steps li:not([aria-current])::before { font-size: var(--text-sm); }
+  .auth-card .steps li + li::after { margin-right: var(--space-2); }
+}

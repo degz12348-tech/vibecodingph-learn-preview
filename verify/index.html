@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Type your code · VibeCodingPH Learn</title>
+<meta name="referrer" content="no-referrer">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="/vibecodingph-learn-preview/static/design/tokens.css?v=3">
+<link rel="stylesheet" href="/vibecodingph-learn-preview/static/design/components.css?v=4">
+<link rel="stylesheet" href="/vibecodingph-learn-preview/static/css/auth.css?v=3">
+<script src="/vibecodingph-learn-preview/static/design/components.js?v=1" defer></script>
+</head>
+<body class="auth" data-page="verify">
+<a class="skip-link" href="#code-card">Skip to the code form</a>
+<noscript><div class="noscript">This page needs JavaScript to send your code. Please turn it on and reload.</div></noscript>
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brandmark" href="/vibecodingph-learn-preview/">
+      <img src="/vibecodingph-learn-preview/static/design/sws-logo.png" alt="Scale With System" width="138" height="30">
+      <span class="brandmark-name">VibeCodingPH Learn<span>by Kat &amp; Degz</span></span>
+    </a>
+    <nav class="topnav" aria-label="Main">
+      <a href="/vibecodingph-learn-preview/offers/">Training</a>
+      <a href="/vibecodingph-learn-preview/#free-courses">Free lessons</a>
+      <a href="/vibecodingph-learn-preview/faq/">FAQ</a>
+      <a href="https://learn.vibecodingph.com/learn/" class="nav-login">My access</a>
+      <a href="/vibecodingph-learn-preview/reserve/" class="btn btn-primary">Reserve a spot</a>
+    </nav>
+    <button class="menu-btn" type="button" data-menu-toggle aria-controls="mnav" aria-expanded="false">
+      <svg class="icon" aria-hidden="true"><use href="/vibecodingph-learn-preview/static/design/icons.svg#menu"/></svg>Menu
+    </button>
+  </div>
+  <nav class="topnav-mobile" id="mnav" aria-label="Main" hidden>
+      <a href="/vibecodingph-learn-preview/offers/">Training</a>
+      <a href="/vibecodingph-learn-preview/#free-courses">Free lessons</a>
+      <a href="/vibecodingph-learn-preview/faq/">FAQ</a>
+      <a href="https://learn.vibecodingph.com/learn/" class="nav-login">My access</a>
+      <a href="/vibecodingph-learn-preview/reserve/" class="btn btn-primary">Reserve a spot</a>
+    </nav>
+</header>
+
+<p class="notice">Design preview. <a href="https://learn.vibecodingph.com/verify/">Open the live page</a> to submit this form.</p><main id="top">
+<section class="hero" aria-labelledby="form-title">
+  <div class="wrap auth-split">
+    <div class="hero-copy">
+      <span class="pill"><span class="dot live" aria-hidden="true"></span>Check your email</span>
+      <p class="kicker">AI-Skilled VA and Freelancers Training</p>
+      <h1>One last step. <em class="accent">Type your code.</em></h1>
+      <p class="lede">It can take a minute. Check your Spam or Promotions folder too.</p>
+      <div class="card auth-intro-extra">
+        <p class="trust"><svg class="icon" aria-hidden="true"><use href="/vibecodingph-learn-preview/static/design/icons.svg#shield"/></svg><span>Never share this code with anyone. It opens your account.</span></p>
+      </div>
+    </div>
+    <div class="card auth-card" id="code-card">
+      <div id="codestep">
+        <div class="auth-card-head">
+          <ol class="steps" aria-label="Steps">
+            <li class="done">Your details</li>
+            <li aria-current="step">Email code</li>
+            <li>You are in</li>
+          </ol>
+          <h2 id="form-title">Type your code</h2>
+          <p class="sentline" id="sentline">We sent a 6-digit code to your email.</p>
+        </div>
+        <form id="codeform" class="form" novalidate aria-labelledby="form-title">
+          <div class="field code-field">
+            <label for="code">6-digit code</label>
+            <input class="input input-code" type="text" id="code" name="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]*" maxlength="6" required aria-describedby="code-help err">
+            <p class="hint" id="code-help">The code works for 10 minutes. Type all 6 digits.</p>
+          </div>
+          <p class="form-alert" id="err" role="alert"></p>
+          <button class="btn btn-primary btn-lg btn-block" type="submit" disabled id="send">Continue</button>
+        </form>
+        <div class="resend">
+          <p id="resendline" role="status">You can ask for a new code in <span id="secs">60</span> seconds.</p>
+          <div id="resendbox" hidden>
+            <div id="ts" class="tsbox"></div>
+            <button class="btn btn-secondary" type="button" id="resend"><svg class="icon" aria-hidden="true"><use href="/vibecodingph-learn-preview/static/design/icons.svg#mail"/></svg>Send a new code</button>
+          </div>
+        </div>
+        <p class="auth-switch"><a href="/vibecodingph-learn-preview/login" id="startover">Use a different email</a></p>
+      </div>
+      <div class="done-panel" id="donestep" role="status" hidden>
+        <ol class="steps" aria-label="Steps">
+          <li class="done">Your details</li>
+          <li class="done">Email code</li>
+          <li class="done" aria-current="step">You are in</li>
+        </ol>
+        <span class="icon-tile" aria-hidden="true"><svg class="icon"><use href="/vibecodingph-learn-preview/static/design/icons.svg#check"/></svg></span>
+        <h2>You are in.</h2>
+        <p>Taking you to your lessons now.</p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-row">
+      <div class="footer-brand">
+        <img src="/vibecodingph-learn-preview/static/design/sws-logo-white.png" alt="Scale With System" width="128" height="28">
+        <p>VibeCodingPH Learn. AI-Skilled VA and Freelancers Training, by Kat &amp; Degz.</p>
+      </div>
+      <nav aria-label="Footer"><ul><li><a href="/vibecodingph-learn-preview/terms/">Terms</a></li><li><a href="/vibecodingph-learn-preview/privacy/">Privacy</a></li><li><a href="/vibecodingph-learn-preview/faq/">FAQ</a></li></ul></nav>
+    </div>
+    <div class="footer-base"><span>© 2026 Scale With System</span><span>Made in the Philippines</span></div>
+  </div>
+</footer>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
+<script src="/vibecodingph-learn-preview/static/js/auth.js?v=3" defer></script>
+</body>
+</html>
